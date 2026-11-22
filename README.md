@@ -118,6 +118,12 @@ the repo root, and anything else matches at any depth.
 session cannot weaken its own rules. If `.blackbox.yml` was modified or deleted
 during the session, `verify` raises `[POLICY TAMPER]` and fails.
 
+## Antigravity Plugin
+
+`blackbox` can also be installed as a global Antigravity plugin so the agent automatically arms and verifies sessions in repos with `.blackbox.yml`.
+
+![blackbox Antigravity plugin](assets/bbox-AGplugin.png)
+
 ## Safety notes
 
 - `blackbox` audits; it does not sandbox. See [SECURITY.md](SECURITY.md).
