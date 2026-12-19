@@ -27,7 +27,7 @@ type Result struct {
 
 var (
 	backtickRe = regexp.MustCompile("`([^`\n]+)`")
-	lineSufRe  = regexp.MustCompile(`:\d+(:\d+)?$`)
+	lineSufRe  = regexp.MustCompile(`(:\d+(:\d+)?(-\d+(:\d+)?)?|#L\d+(-L\d+)?)$`)
 	fileLikeRe = regexp.MustCompile(`^[\w@~./-]+$`)
 	extRe      = regexp.MustCompile(`^[a-z][a-z0-9]{0,7}$`)
 	identRe    = regexp.MustCompile(`^[A-Za-z_$][\w$]*(\.[A-Za-z_$][\w$]*)*(\(\))?$`)
@@ -115,7 +115,7 @@ func Reconcile(in Input) Result {
 	return res
 }
 
-// normalize strips surrounding punctuation, ./ prefixes and :line suffixes.
+// normalize strips surrounding punctuation, ./ prefixes and editor or GitHub line references.
 func normalize(tok string) string {
 	tok = strings.Trim(tok, "\"'()[]{}<>,;:!?*")
 	tok = strings.TrimRight(tok, ".")
