@@ -86,10 +86,18 @@ func unquote(v string) string {
 		return sb.String()
 	}
 	if v != "" && v[0] == '"' {
-		if j := strings.IndexByte(v[1:], '"'); j >= 0 {
-			return v[1 : j+1]
+		var sb strings.Builder
+		for i := 1; i < len(v); i++ {
+			if v[i] == '"' {
+				break
+			}
+			// Only decode \" and \\ so regex escapes such as \s survive.
+			if v[i] == '\\' && i+1 < len(v) && (v[i+1] == '"' || v[i+1] == '\\') {
+				i++
+			}
+			sb.WriteByte(v[i])
 		}
-		return v[1:]
+		return sb.String()
 	}
 	if i := strings.Index(v, " #"); i >= 0 {
 		v = v[:i]
